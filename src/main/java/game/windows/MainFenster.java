@@ -62,12 +62,6 @@ public class MainFenster extends Application {
         fieldSizeValue.getItems().add("Bot-hard");
         fieldSizeValue.getSelectionModel().selectFirst();
 
-        /*
-        Bot als Spiel modi hinzufügen
-        google suche für difficulties:
-        snake game bot mit difficulties
-         */
-
         Button btn = getButton(fieldSizeValue);
 
         Label gameName = new Label();
@@ -120,14 +114,17 @@ public class MainFenster extends Application {
                 case 0 -> {
                     botFlag = false;
                     canvasSize = 500;
+                    difficultie = Difficultie.HARD;
                 }
                 case 1 -> {
                     botFlag = false;
                     canvasSize = 375;
+                    difficultie = Difficultie.MID;
                 }
                 case 2 -> {
                     botFlag = false;
                     canvasSize = 250;
+                    difficultie = Difficultie.EASY;
                 }
                 case 3 -> {
                     difficultie = Difficultie.EASY;

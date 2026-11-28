@@ -37,6 +37,7 @@ public class GameLoop {
     private Direction lastDirectionBot = Direction.RIGHT;
     public boolean menuFlag;
     private final boolean botFlag;
+    private final Difficultie difficultie;
     private final Bot bot;
     private final Snake snake;
     private final Player player;
@@ -48,7 +49,7 @@ public class GameLoop {
     public GameLoop(GraphicsContext gc, int fieldSize, boolean botFlag, Difficultie difficultie, String playerName) {
         snake = new Snake(fieldSize);
 
-        player = new Player(playerName, 0);
+        player = new Player(playerName);
         parser = new JsonParser();
         if (!parser.isPlayer(playerName)){
             parser.createPlayerJson(player);
@@ -58,6 +59,7 @@ public class GameLoop {
         if (botFlag) {
             bot = new Bot(difficultie, snake);
         } else bot = null;
+        this.difficultie = difficultie;
         drawingHandler = new DrawingHandler(gc, fieldSize, botFlag, bot, snake);
         snakeScene = gc.getCanvas().getScene();
         inputHandler = new InputHandler(snakeScene, snake);
@@ -166,8 +168,8 @@ public class GameLoop {
             if (punkte > highscore){
                 highscore = punkte;
                 highscoreLabel.setText("Highscore: " + highscore);
-                if (highscore > player.getHighscore()){
-                    player.setHighscore(highscore);
+                if (highscore > player.getHighscore(difficultie, botFlag)){
+                    player.setHighscore(highscore, difficultie, botFlag);
                     parser.writeScore(player);
                 }
             }

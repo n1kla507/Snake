@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import game.entities.Player;
+import game.enums.Difficultie;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -16,13 +17,17 @@ public class JsonParser {
     public static void main(String[] args){
         //Test:
         JsonParser parser = new JsonParser();
-        Player player = new Player("Niklas", 50000);
+        Player player = new Player("Niklas");
+        player.setHighscore(500, Difficultie.MID, false);
         boolean sucess = parser.createPlayerJson(player);
 
         boolean contains = parser.isPlayer("Niklas");
+        System.out.println(contains + "Spieler ist enthalten");
 
-        Player player2 = new Player("Test", 1);
+        Player player2 = new Player("Test");
+        player2.setHighscore(600, Difficultie.EASY, false);
         sucess = parser.createPlayerJson(player2);
+        parser.writeScore(player2);
         System.out.println(sucess);
     }
 
@@ -31,19 +36,22 @@ public class JsonParser {
         if (players == null){
             players = new ArrayList<>();
         }
-        players.add(player);
-
+        if (!isPlayer(player.getName())) {
+            players.add(player);
+        }
         return writePlayers(players);
     }
 
     public boolean writeScore(Player player){
         List<Player> players = getPlayers();
 
-        for (Player listPlayers : players){
-            if (listPlayers.getName().equals(player.getName())){
-                listPlayers.setHighscore(player.getHighscore());
+
+        for (Player listPlayer : players){
+            if (listPlayer.getName().equals(player.getName())){
+                listPlayer.setHighscoreMap(player.getHighscoreMap());
             }
         }
+
         return writePlayers(players);
     }
 
